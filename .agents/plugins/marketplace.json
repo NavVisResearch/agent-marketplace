@@ -1,0 +1,20 @@
+{
+  "name": "navvis-agent-marketplace",
+  "interface": {
+    "displayName": "NavVis Agent Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "ivion",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ivion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

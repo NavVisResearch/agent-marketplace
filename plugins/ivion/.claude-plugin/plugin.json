@@ -1,0 +1,8 @@
+{
+  "name": "ivion",
+  "version": "0.10.0",
+  "description": "Explore NavVis IVION sites through panoramas and point-cloud slices, manage POIs and measurements, build site models, and align datasets.",
+  "author": {
+    "name": "NavVis GmbH"
+  }
+}

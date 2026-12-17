@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "navvis-agent-marketplace",
+  "owner": {
+    "name": "NavVis GmbH"
+  },
+  "metadata": {
+    "description": "Experimental agent plugins from NavVis Research. Unsupported; may change without notice."
+  },
+  "plugins": [
+    {
+      "name": "ivion",
+      "description": "Explore NavVis IVION sites through panoramas and point-cloud slices, manage POIs and measurements, build site models, and align datasets.",
+      "version": "0.10.0",
+      "source": "./plugins/ivion",
+      "category": "productivity"
+    }
+  ]
+}
