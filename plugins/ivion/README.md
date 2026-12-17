@@ -92,7 +92,7 @@ Chrome shows "controlled by automated test software" while connected.
 ## Troubleshooting
 
 - `ivion_status` reports the browser mode, endpoint, output folder, Node version and agent version.
-- "Started Chrome but it opened no DevTools port": a Chrome policy blocks automation, or Chrome failed to start. Check that Chrome itself starts.
+- "Started Chrome but it opened no DevTools port": a Chrome policy blocks automation, or Chrome failed to start. The error quotes Chrome's last output, and the full output is in `~/.ivion-mcp/chrome.log`. On Linux, when the app starts the server without the desktop session's variables (Codex and ChatGPT do), the server finds the Wayland or X11 session from its sockets and uses Wayland if there is one. To force X11, set `IVION_CHROME_ARGS` to `["--ozone-platform=x11"]`.
 - "IVION is not loaded": log in in the IVION Chrome window, then retry.
 - Logs: Claude Desktop writes `mcp-server-*.log` to `~/Library/Logs/Claude` on macOS and `%APPDATA%\Claude\logs` on Windows.
 
