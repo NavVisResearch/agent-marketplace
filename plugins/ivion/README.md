@@ -14,26 +14,38 @@ Experimental and unsupported: tools and behavior may change between versions. Th
 
 - IVION 12.3 or later.
 - Google Chrome. If your company manages Chrome with the policy `DeveloperToolsAvailability = 2`, the tools can't drive it. Ask IT.
-- For the plugin route: Node.js 22.4 or newer on your PATH. The Claude Desktop extension uses Claude's built-in Node instead.
+- Node.js 22.4 or newer on your PATH.
 
 ## Install
 
+### Claude Desktop (Chat, Cowork and Code)
+
+1. Open **Plugins** in the sidebar, then **Add → Add marketplace**.
+2. Enter `https://github.com/NavVisResearch/agent-marketplace`.
+3. Choose **ivion** and click **Add**. If Claude shows a security warning, click **Allow anyway**.
+
+In Cowork, run the task on your computer, and share the output folder with it if Claude should open exported files.
+
+### ChatGPT Desktop
+
+1. Select **Codex**. The plugin runs only there: ChatGPT's chat doesn't load local plugins.
+2. Open **Plugins**, then the menu next to **+** → **Add marketplace**.
+3. Enter `https://github.com/NavVisResearch/agent-marketplace` as the source.
+4. Choose **ivion** and click **Connect**.
+
+### Command line
+
 - **Claude Code** — run `/plugin marketplace add NavVisResearch/agent-marketplace`, then `/plugin install ivion@navvis-agent-marketplace`.
-- **Codex** — run `codex plugin marketplace add NavVisResearch/agent-marketplace`, then `codex plugin add ivion@navvis-agent-marketplace`.
-- **Claude Desktop (regular Chat)** — install `ivion-<version>.mcpb` from the marketplace's GitHub releases under **Settings → Desktop app → Manage extensions → Advanced settings → Install Extension**.
-
-### For your organization
-
-Admins can upload `ivion-mcp-plugin-<version>.zip` from the GitHub releases to **OpenAI Admin Console → Plugins → Add → Upload plugin** and **Claude Organization settings → Plugins & skills → Add → Upload a plugin**. The ZIP includes the local IVION server and the ivion-mcp, ivion-site-model and ivion-align-datasets skills. Members then install `ivion` from their workspace plugins; in Cowork, run the task on your computer and share the output folder with it if Claude should open exported files.
+- **Codex CLI** — run `codex plugin marketplace add NavVisResearch/agent-marketplace`, then `codex plugin add ivion@navvis-agent-marketplace`.
 
 ### Direct MCP configuration
 
-For a direct MCP configuration, extract the plugin ZIP into a directory such as `~/ivion-plugin`. Use the absolute path to the server in the environment where Codex runs, including the devcontainer where applicable. The extracted `skills/` directory contains the three skill folders if your setup loads skills separately.
+For a direct MCP configuration, use the plugin folder: clone `https://github.com/NavVisResearch/agent-marketplace` and use its `plugins/ivion` folder, or the folder your app installed it to. Use the absolute path to the server in the environment where Codex runs, including the devcontainer where applicable. Its `skills/` directory contains the three skill folders if your setup loads skills separately.
 
 ```toml
 [mcp_servers.ivion-direct]
 command = "node"
-args = ["/path/to/ivion-plugin/server/dist/ivion-mcp.mjs"]
+args = ["/path/to/agent-marketplace/plugins/ivion/server/dist/ivion-mcp.mjs"]
 tool_timeout_sec = 600
 ```
 
@@ -92,8 +104,7 @@ Chrome shows "controlled by automated test software" while connected.
 ## Troubleshooting
 
 - `ivion_status` reports the browser mode, endpoint, output folder, Node version and agent version.
-- "Started Chrome but it opened no DevTools port": a Chrome policy blocks automation, or Chrome failed to start. The error quotes Chrome's last output, and the full output is in `~/.ivion-mcp/chrome.log`. On Linux, when the app starts the server without the desktop session's variables (Codex and ChatGPT do), the server finds the Wayland or X11 session from its sockets and uses Wayland if there is one. To force X11, set `IVION_CHROME_ARGS` to `["--ozone-platform=x11"]`.
-- "IVION is not loaded": log in in the IVION Chrome window, then retry.
+- ChatGPT Desktop says it has no IVION tools: select Codex. ChatGPT's chat doesn't start local plugins.
 - Logs: Claude Desktop writes `mcp-server-*.log` to `~/Library/Logs/Claude` on macOS and `%APPDATA%\Claude\logs` on Windows.
 
 See `THIRD_PARTY_NOTICES.md` for the open-source packages bundled into the server, and `LICENSE` for the terms of use.
